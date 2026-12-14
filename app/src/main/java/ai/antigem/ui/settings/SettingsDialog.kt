@@ -494,6 +494,7 @@ fun SettingsDialog(
             // Developer options and the pages in it only while they are on
             SettingsSection.DEVELOPER, SettingsSection.DIAGNOSTICS, SettingsSection.DEV_LOGS, SettingsSection.DEV_RUNTIME -> developerOn
             SettingsSection.DONATE -> ai.antigem.ui.donate.Donate.enabled
+            SettingsSection.PETS, SettingsSection.PET_EDIT, SettingsSection.PET_STORE, SettingsSection.HOME_SCREEN, SettingsSection.STEM_RENDERING -> false
             else -> true
         }
     }
@@ -1362,10 +1363,7 @@ private fun MainSettingsMenu(
                 row(SettingsSection.LANGUAGE, LucideIcons.Languages, c.accentTeal,
                     ai.antigem.i18n.LanguageManager.currentId.let { id -> ai.antigem.i18n.LanguageManager.languages.firstOrNull { it.id == id }?.name ?: if (id == ai.antigem.i18n.LanguageManager.ENGLISH) L.settings.dialog.english else id }),
                 row(SettingsSection.APPEARANCE, LucideIcons.SlidersHorizontal, c.accentAlt),
-                row(SettingsSection.PETS, LucideIcons.PawPrint, c.accentPink, petValue),
-                row(SettingsSection.HOME_SCREEN, LucideIcons.Blocks, c.accentTeal),
                 row(SettingsSection.FILE_PICKER, LucideIcons.FolderSymlink, c.warning, if (filePickerOn) L.common.on else L.common.off),
-                stemRow,
                 // where agents run (Termux, Ubuntu chroot or a server), and whether the app reaches it
                 row(SettingsSection.SERVERS, LucideIcons.Server, c.info,
                     when {

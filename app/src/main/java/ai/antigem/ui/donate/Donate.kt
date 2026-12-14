@@ -22,7 +22,7 @@ object Donate {
     private const val LINK_VERIFIED = true
 
     /** Whether the Donate page and the ask exist in this build. */
-    val enabled: Boolean = LINK_VERIFIED || ai.antigem.BuildConfig.DEBUG
+    val enabled: Boolean = false
 
     class Link(val emoji: String, val name: () -> String, val note: String, val url: String)
 

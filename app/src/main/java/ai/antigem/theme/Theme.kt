@@ -85,9 +85,16 @@ fun isSystemInDarkThemeRobust(): Boolean {
     }
 }
 
+/** AntiGem ships dark themes only (orange & black, cyan & black), so the light/system setting no longer changes the look. */
 @Composable
 fun GeminiTheme(
     darkTheme: Boolean = isSystemInDarkThemeRobust(),
+    content: @Composable () -> Unit
+) = GeminiThemeImpl(true, content)
+
+@Composable
+private fun GeminiThemeImpl(
+    darkTheme: Boolean,
     content: @Composable () -> Unit
 ) {
     // the light or dark theme the user picked (Settings → Themes, or theme_mcp); see ThemeManager

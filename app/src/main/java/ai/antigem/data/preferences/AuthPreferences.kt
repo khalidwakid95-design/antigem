@@ -1643,7 +1643,7 @@ class AuthPreferences(private val context: Context) {
     }
 
     /** The floating pet (Gemmy and friends): on by default (Settings → Pets). */
-    val isGemmyEnabled: Flow<Boolean> = context.dataStore.data.map { it[IS_GEMMY_ENABLED] ?: true }
+    val isGemmyEnabled: Flow<Boolean> = context.dataStore.data.map { it[IS_GEMMY_ENABLED] ?: false }
 
     suspend fun setGemmyEnabled(enabled: Boolean) {
         context.dataStore.edit { it[IS_GEMMY_ENABLED] = enabled }

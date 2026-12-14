@@ -77,7 +77,7 @@ object FirstSetup {
         prefs?.edit()?.putStringSet(KEY_AGENTS, value.map { it.name }.toSet())?.apply()
     }
 
-    val gemmy: Boolean get() = prefs?.getBoolean(KEY_GEMMY, true) ?: true
+    val gemmy: Boolean get() = prefs?.getBoolean(KEY_GEMMY, false) ?: false
 
     fun setGemmy(on: Boolean) {
         prefs?.edit()?.putBoolean(KEY_GEMMY, on)?.apply()

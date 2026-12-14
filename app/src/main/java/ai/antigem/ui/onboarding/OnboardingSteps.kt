@@ -713,13 +713,6 @@ internal fun DoneStep(
                     add(Triple(L.common.theme, ThemeManager.current.name, true))
                     add(Triple(L.onboarding.steps.sumGemmy, if (gemmy) L.common.on else L.common.off, true))
                     add(Triple(L.onboarding.steps.sumTerminalIcon, if (terminalIcon) L.common.on else L.common.off, true))
-                    add(
-                        Triple(
-                            L.onboarding.steps.sumSafety,
-                            if (safety == FirstSetup.Safety.PASSED) L.onboarding.steps.passed else L.onboarding.steps.skipped,
-                            safety == FirstSetup.Safety.PASSED
-                        )
-                    )
                 }
                 rows.forEachIndexed { i, (label, value, ok) ->
                     if (i > 0) HorizontalDivider(Modifier.padding(vertical = 2.dp), color = AppColors.border.copy(alpha = 0.4f))
